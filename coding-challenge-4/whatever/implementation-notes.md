@@ -15,6 +15,35 @@ Plan: [Challenge 4 Team Plan](https://claude.ai/artifact/2RsvtaTKVSjqB6P8SVzMiB)
 | 6 | Dates: `addDays`, `compare`, epoch-day conversion | `src/core/dates.ts` |
 | 7 | Stub `engine.ts`: the check order as a fixed pipeline of signatures | `src/engine.ts` + one stub per owner file |
 
+Paths in this file are relative to the team folder, `coding-challenge-4/whatever/`.
+
+## Folder layout
+
+The submission rules want team code under `coding-challenge-<n>/<team-name>/`, on a branch named
+`coding-challenge-<n>/<team-name>`. So team "Whatever" uses the folder `coding-challenge-4/whatever/`
+and the branch `coding-challenge-4/whatever`, and leaves the challenge base as it is.
+
+```
+coding-challenge-4/
+├── README.md            base, untouched
+├── data/                base, untouched
+├── examples/            base, untouched
+├── load/                base, untouched
+└── whatever/            team code
+    ├── run.sh           default data folder: ../data
+    ├── src/
+    ├── tests/
+    ├── docs/
+    └── package.json, tsconfig*.json, eslint.config.js, vitest.config.ts, .nvmrc, .prettierrc.json, ...
+.github/workflows/challenge-4.yml   runs in coding-challenge-4/whatever
+```
+
+- `run.sh` finds `../data` relative to its own location, so it works from any directory. The judges
+  pass their own folder as the first argument.
+- The tests read `../data` and `../examples` in place. Nothing is copied into the team folder.
+- The 1M-order run is `./run.sh ../load/data < ../load/orders-1m.jsonl`, after unzipping the file
+  in `../load/`.
+
 ## Deviations
 
 - **Loader path `src/data/load.ts`, not `data/load.ts`.** `data/` already holds the example JSON
@@ -40,7 +69,13 @@ Plan: [Challenge 4 Team Plan](https://claude.ai/artifact/2RsvtaTKVSjqB6P8SVzMiB)
   give wrong answers silently, so the check is the safer default. A warm run pays no compile cost.
 - **`main.ts` is a minimal working stream (readline in, one write per line out).** It is C's file;
   it is here only so `run.sh` runs end to end. C owns its buffering and the 1M-order tuning.
-- **No commits made.** The plan wants `test:` then `feat:` commits for the TDD bonus, but committing
-  was not asked for. The foundation's tests and code are ready to be committed in that order on request.
+- **The foundation went in as one commit (`b033f02`), not as `test:` then `feat:` pairs.** It was
+  committed in one step when asked. The TDD order for the bonus starts with the slices: from there on,
+  every behaviour gets a failing `test:` commit before its `feat:` commit.
+- **The ignore rule for the unzipped 1M-order file moved to the repo-root `.gitignore`.** After the
+  move, `load/orders-1m.jsonl` in `whatever/.gitignore` pointed at nothing, and git ignore patterns
+  cannot reach a parent folder with `../`. The challenge base has no `.gitignore` of its own and
+  stays untouched, so the root rule `/coding-challenge-4/load/orders-1m.jsonl` is the one place
+  that still keeps the file out of commits.
 - **Not built here (outside the seven foundation items):** `CLAUDE.md`, `docs/ai-log.md`, the AI-log
   hooks in `.claude/settings.json`, and `npm run examples` (C's worked-examples runner).

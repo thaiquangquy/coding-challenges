@@ -1,5 +1,3 @@
 node_modules/
 dist/
 coverage/
-# the 1M-order file is shipped zipped; unzip it locally, never commit it
-load/orders-1m.jsonl
