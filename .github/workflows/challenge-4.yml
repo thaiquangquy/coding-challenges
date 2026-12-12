@@ -4,11 +4,11 @@ on:
   push:
     branches: [main]
     paths:
-      - 'coding-challenge-4/**'
+      - 'coding-challenge-4/whatever/**'
       - '.github/workflows/challenge-4.yml'
   pull_request:
     paths:
-      - 'coding-challenge-4/**'
+      - 'coding-challenge-4/whatever/**'
       - '.github/workflows/challenge-4.yml'
 
 jobs:
@@ -16,14 +16,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: coding-challenge-4
+        working-directory: coding-challenge-4/whatever
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version-file: coding-challenge-4/.nvmrc
+          node-version-file: coding-challenge-4/whatever/.nvmrc
           cache: npm
-          cache-dependency-path: coding-challenge-4/package-lock.json
+          cache-dependency-path: coding-challenge-4/whatever/package-lock.json
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
