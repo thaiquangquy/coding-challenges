@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { normalise } from '../../src/core/normalise.js';
 import { loadData, parseMappingCsv } from '../../src/data/load.js';
 
-const DATA = join(import.meta.dirname, '../../data');
+const DATA = join(import.meta.dirname, '../../../data');
 
 describe('loadData on the example folder', () => {
   const data = loadData(DATA);

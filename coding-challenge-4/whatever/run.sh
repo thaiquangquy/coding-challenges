@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Reads one order per line (JSON) on stdin, writes one quote per line on stdout.
-# Usage: ./run.sh [data-folder]   (default: ./data)
+# Usage: ./run.sh [data-folder]   (default: the challenge's data folder, ../data)
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")" && pwd)"
@@ -13,4 +13,4 @@ if [ ! -f "$here/dist/main.js" ] || [ -n "$(find "$here/src" -newer "$here/dist/
   (cd "$here" && npm run --silent build) >&2
 fi
 
-exec node "$here/dist/main.js" "${1:-./data}"
+exec node "$here/dist/main.js" "${1:-$here/../data}"
